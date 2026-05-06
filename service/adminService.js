@@ -51,4 +51,15 @@ const getAllTenants = async () => {
     return await masterDb.model('Tenant').find();
 };
 
-module.exports = { createTenant, getAllTenants };
+const addCluster = async (data) => {
+    const masterDb = await getMasterDb();
+    const Cluster = masterDb.model('Cluster');
+    return await Cluster.create(data);
+};
+
+const getAllClusters = async () => {
+    const masterDb = await getMasterDb();
+    return await masterDb.model('Cluster').find();
+};
+
+module.exports = { createTenant, getAllTenants, addCluster, getAllClusters };

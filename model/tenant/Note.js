@@ -8,9 +8,8 @@ const NoteSchema = new Schema({
     updated_at: { type: Date, default: Date.now }
 });
 
-NoteSchema.pre('save', function (next) {
+NoteSchema.pre('save', async function () {
     this.updated_at = Date.now();
-    next();
 });
 
 module.exports = NoteSchema;

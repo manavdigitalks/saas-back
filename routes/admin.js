@@ -8,4 +8,8 @@ const roleGuard = require('../middleware/roleGuard');
 router.post('/tenants', authMiddleware, roleGuard(['superadmin']), adminController.createTenant);
 router.get('/tenants', authMiddleware, roleGuard(['superadmin']), adminController.getAllTenants);
 
+// Cluster Management
+router.post('/clusters', authMiddleware, roleGuard(['superadmin']), adminController.addCluster);
+router.get('/clusters', authMiddleware, roleGuard(['superadmin']), adminController.getAllClusters);
+
 module.exports = router;
